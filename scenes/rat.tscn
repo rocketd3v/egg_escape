@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dftvo1igmccny"]
+
+[ext_resource type="Texture2D" uid="uid://5wsrmbfhi3ua" path="res://assets/images/rat/rat-walk-sheet.png" id="1_1l88y"]
+[ext_resource type="Script" uid="uid://41m7tntv7urk" path="res://scripts/rat.gd" id="1_77a1s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77a1s"]
+atlas = ExtResource("1_1l88y")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acf8p"]
+atlas = ExtResource("1_1l88y")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3csnj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77a1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acf8p")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a2flc"]
+radius = 14.013958
+height = 77.035095
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vrlo1"]
+radius = 3.0133266
+height = 39.256233
+
+[node name="rat" type="Area2D" unique_id=488637179]
+script = ExtResource("1_77a1s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=658784388]
+sprite_frames = SubResource("SpriteFrames_3csnj")
+animation = &"walk"
+autoplay = "walk"
+frame = 1
+frame_progress = 0.059545692
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=129515968]
+position = Vector2(7.0000005, -2.0000002)
+scale = Vector2(-2.6402247, -0.46731946)
+shape = SubResource("CapsuleShape2D_a2flc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=611418046]
+texture_filter = 1
+position = Vector2(-46, 4)
+rotation = 0.9408989
+scale = Vector2(1.0069635, 1.0032463)
+shape = SubResource("CapsuleShape2D_vrlo1")
+
+[node name="Timer" type="Timer" parent="." unique_id=1332446581]
+wait_time = 3.5
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

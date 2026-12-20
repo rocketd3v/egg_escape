@@ -6,7 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://b4u46n72jaj4i" path="res://assets/images/player/jump-sheet.png" id="3_fjrip"]
 [ext_resource type="Texture2D" uid="uid://dis24k3wya0qb" path="res://assets/images/player/run-sheet.png" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://cbkkdkyvy1ttr" path="res://assets/images/player/walk-sheet.png" id="5_ur7pv"]
-[ext_resource type="AudioStream" uid="uid://bm6b28ykn7mjw" path="res://assets/images/sounds/jump.wav" id="7_fjrip"]
+[ext_resource type="AudioStream" uid="uid://bm6b28ykn7mjw" path="res://assets/sounds/jump.wav" id="7_fjrip"]
+[ext_resource type="AudioStream" uid="uid://w3r4a5wqn5p5" path="res://assets/sounds/egg_crack.mp3" id="8_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4d7sh"]
 atlas = ExtResource("1_qlg0r")
@@ -116,7 +117,7 @@ animations = [{
 "duration": 1.5,
 "texture": SubResource("AtlasTexture_hqns4")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dying",
 "speed": 5.0
 }, {
@@ -216,7 +217,6 @@ script = ExtResource("1_tuyoq")
 sprite_frames = SubResource("SpriteFrames_q6r6c")
 animation = &"walk"
 autoplay = "idle"
-frame_progress = 0.7979413
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669995182]
 position = Vector2(-1, 5)
@@ -224,3 +224,6 @@ shape = SubResource("CapsuleShape2D_sugp2")
 
 [node name="jump_sound" type="AudioStreamPlayer2D" parent="." unique_id=1085332939]
 stream = ExtResource("7_fjrip")
+
+[node name="death_sound" type="AudioStreamPlayer2D" parent="." unique_id=659337146]
+stream = ExtResource("8_smehm")
