@@ -15,8 +15,6 @@ func _on_body_entered(body: Node2D) -> void:
 func disable_collisions() -> void: # later on this could cause an error which disables collisions for other sprites, fix by adding a leading underscore
 	collision_shape_2d.disabled = true
 	
-
-
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if animated_sprite_2d.animation == "collected":
 		queue_free()
