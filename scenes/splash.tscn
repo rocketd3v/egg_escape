@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpb3gsdpbvce2"]
 
-[ext_resource type="Script" uid="uid://cofno4iua4iw2" path="res://scenes/splash.gd" id="1_10vqf"]
+[ext_resource type="Script" uid="uid://cofno4iua4iw2" path="res://scripts/splash.gd" id="1_10vqf"]
 [ext_resource type="Texture2D" uid="uid://dy746kimgtff1" path="res://assets/images/player/player.png" id="1_86pdq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dd0lh"]
