@@ -215,8 +215,10 @@ script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=943072481]
 sprite_frames = SubResource("SpriteFrames_q6r6c")
-animation = &"walk"
+animation = &"dying"
 autoplay = "idle"
+frame = 2
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669995182]
 position = Vector2(-1, 5)

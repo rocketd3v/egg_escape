@@ -46,11 +46,17 @@ func player_hurt(body):
 			
 func _on_player_died(body):
 	body.die()
+	await get_tree().create_timer(2.0).timeout
+	player_health = 3
+	score = score - 3
+	healthlabel.text = "lives: %s" % player_health
+	scorelabel.text = "Score: %s" % score
+	call_deferred("load_level", level)
 
 func increase_score() -> void:
 	score += 1
 	scorelabel.text = "Score: %s" % score
-	
+	print("Score increased:", score)
 	
 func exit_body_entered(body: Node2D) -> void:
 	if body.name == "player":
