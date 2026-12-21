@@ -43,6 +43,8 @@ func player_hurt(body):
 	
 	if player_health < 1:
 		_on_player_died(body)
+	else:
+		body.player_hurt_anim()
 			
 func _on_player_died(body):
 	body.die()
