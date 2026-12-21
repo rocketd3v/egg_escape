@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var death_sound: AudioStreamPlayer2D = $death_sound
 @export var hurt_sound: AudioStreamPlayer2D
 
-const SPEED = 300.0
+const SPEED = 240.0
 const JUMP_VELOCITY = -400.0
 var alive = true
 var can_move = true
