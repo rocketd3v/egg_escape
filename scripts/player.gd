@@ -68,3 +68,4 @@ func wall_jump() -> void:
 	velocity.y = JUMP_VELOCITY
 	velocity.x = wall_direction * SPEED
 	jump_sound.play()
+	
