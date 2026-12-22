@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dmrf2rwi6cda8" path="res://assets/images/player/death_sheet.png" id="1_qlg0r"]
 [ext_resource type="Script" uid="uid://78ehhij6i71h" path="res://scripts/player.gd" id="1_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://ck22272hy1tk8" path="res://assets/images/player/idle-sheet.png" id="2_tuyoq"]
-[ext_resource type="Texture2D" uid="uid://b4u46n72jaj4i" path="res://assets/images/player/jump-sheet.png" id="3_fjrip"]
 [ext_resource type="Texture2D" uid="uid://c8r3v1aukneci" path="res://assets/images/player/hit-sheet.png" id="3_smehm"]
 [ext_resource type="Texture2D" uid="uid://cbkkdkyvy1ttr" path="res://assets/images/player/walk-sheet.png" id="5_ur7pv"]
 [ext_resource type="AudioStream" uid="uid://bm6b28ykn7mjw" path="res://assets/sounds/jump.wav" id="7_fjrip"]
@@ -77,18 +76,6 @@ region = Rect2(896, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
 atlas = ExtResource("2_tuyoq")
 region = Rect2(1024, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x0ka3"]
-atlas = ExtResource("3_fjrip")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0h7mo"]
-atlas = ExtResource("3_fjrip")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nr8wp"]
-atlas = ExtResource("3_fjrip")
-region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("5_ur7pv")
@@ -200,20 +187,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x0ka3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0h7mo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nr8wp")
-}],
-"loop": 1,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
 }, {
 "duration": 1.0,
@@ -259,7 +232,7 @@ script = ExtResource("1_tuyoq")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=943072481]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_q6r6c")
-animation = &"jump"
+animation = &"dying"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669995182]
