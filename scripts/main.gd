@@ -30,6 +30,7 @@ func setup_level(levelroot: Node) -> void:
 	var rats = levelroot.get_node_or_null("rats")
 	if rats:
 		for rat in rats.get_children():
+			print(rat.name, rat.get_script())
 			rat.hurt_player.connect(player_hurt)
 	
 	var shakers = levelroot.get_node_or_null("salt_shakers")

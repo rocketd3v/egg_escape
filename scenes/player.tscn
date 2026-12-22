@@ -252,10 +252,9 @@ animations = [{
 radius = 48.0
 height = 108.0
 
-[node name="player" type="CharacterBody2D" unique_id=967807374 node_paths=PackedStringArray("hurt_sound")]
+[node name="player" type="CharacterBody2D" unique_id=967807374]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_tuyoq")
-hurt_sound = NodePath("hurt_sound")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=943072481]
 texture_filter = 1

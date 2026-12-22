@@ -79,6 +79,13 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1seuy"]
 
+[sub_resource type="Gradient" id="Gradient_m1xwm"]
+offsets = PackedFloat32Array(0, 0.42261904, 0.7589286, 0.9910714, 1)
+colors = PackedColorArray(0.41354012, 8.8440254e-07, 2.1658838e-07, 1, 0.39581332, 0.124739386, 0.03384482, 1, 0.6378055, 0.51179, 0.07457424, 1, 0.92460674, 0.9065072, 0.6945156, 1, 1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plydf"]
+size = Vector2(63, 221)
+
 [node name="levelroot" type="Node2D" unique_id=183189003]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1489741447]
@@ -129,3 +136,42 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1739877553]
 shape = SubResource("RectangleShape2D_1seuy")
+
+[node name="water_particles" type="CPUParticles2D" parent="." unique_id=1902158127]
+modulate = Color(0.27450982, 0.5176471, 0.8, 1)
+position = Vector2(816, 369)
+lifetime = 0.85
+speed_scale = 0.3
+spread = 0.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+
+[node name="steam_particles" type="CPUParticles2D" parent="." unique_id=110952835]
+position = Vector2(1109, 506)
+amount = 80
+lifetime = 2.0999999999999996
+emission_shape = 3
+emission_rect_extents = Vector2(30, 1)
+direction = Vector2(-1, 0)
+gravity = Vector2(0, -100)
+scale_amount_min = 5.0
+scale_amount_max = 7.0
+
+[node name="fire_particles" type="CPUParticles2D" parent="." unique_id=2018662176]
+position = Vector2(1183, 564)
+amount = 600
+lifetime = 4.0
+speed_scale = 2.85
+emission_shape = 1
+emission_sphere_radius = 10.85
+gravity = Vector2(0, -30)
+radial_accel_min = -60.0
+radial_accel_max = -40.0
+color_ramp = SubResource("Gradient_m1xwm")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=737318794]
+position = Vector2(1056, 509)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=950051948]
+position = Vector2(52.5, -112.5)
+shape = SubResource("RectangleShape2D_plydf")
