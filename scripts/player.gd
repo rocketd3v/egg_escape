@@ -18,9 +18,9 @@ func _physics_process(delta: float) -> void:
 		
 	if !hurt:
 		if velocity.x > 1 or velocity.x < -1:
-			animated_sprite_2d.animation = "walk"
+			animated_sprite_2d.play("walk")
 		else:
-			animated_sprite_2d.animation = "idle"
+			animated_sprite_2d.play("idle")
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -58,5 +58,3 @@ func player_hurt_anim() -> void:
 	hurt_sound.play()
 	await animated_sprite_2d.animation_finished
 	hurt = false
-	
-	

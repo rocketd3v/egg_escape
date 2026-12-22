@@ -259,10 +259,8 @@ script = ExtResource("1_tuyoq")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=943072481]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_q6r6c")
-animation = &"hit"
+animation = &"jump"
 autoplay = "idle"
-frame = 4
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669995182]
 position = Vector2(-1, 5)
