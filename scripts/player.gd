@@ -36,6 +36,7 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_pressed("jump"):
 				wall_direction = get_wall_normal().x
 				wall_jump()
+				await get_tree().create_timer(2.0).timeout
 			else:
 				velocity.y = 100
 
@@ -65,5 +66,7 @@ func player_hurt_anim() -> void:
 
 func wall_jump() -> void:
 	velocity.y = JUMP_VELOCITY
-	velocity.x = wall_direction * 700
+	print("wall jump")
+	print(wall_direction)
+	velocity.x = wall_direction * 1500
 	jump_sound.play()
