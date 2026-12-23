@@ -13,6 +13,7 @@ var can_move = true
 var hurt = false
 var wall_direction: float = 0.0
 var can_move_horizontally = true
+var walking_particles_direction = null
 
 func _physics_process(delta: float) -> void:
 	if !alive: # makes the player unable to move when dead
@@ -45,6 +46,7 @@ func _physics_process(delta: float) -> void:
 		var direction := Input.get_axis("left", "right")
 		if direction and can_move_horizontally:
 			velocity.x = direction * SPEED
+			walking_particles_direction = direction
 			walk_particles()
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -78,8 +80,7 @@ func wall_jump() -> void:
 	
 func walk_particles() -> void:
 	if is_on_floor():
+		walking_particles.position = Vector2(walking_particles_direction, 40)
 		walking_particles.emitting = true
 	else:
 		walking_particles.emitting = false
-		
-	
