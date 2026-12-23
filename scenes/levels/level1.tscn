@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://btq8ungvbavd8" path="res://assets/images/tilemaps/level-1/oven.png" id="7_4fww7"]
 [ext_resource type="Texture2D" uid="uid://do1jcytjxrsxo" path="res://assets/images/tilemaps/level-1/sink.png" id="8_gvm5i"]
 [ext_resource type="Texture2D" uid="uid://c7qqwierwk13e" path="res://assets/images/tilemaps/level-1/vent.png" id="9_jrfo0"]
-[ext_resource type="Script" uid="uid://87kggo0a1tjy" path="res://scripts/exit1.gd" id="14_sbmf2"]
+[ext_resource type="Script" uid="uid://d2ae4kfavjod6" path="res://scripts/exit1.gd" id="14_sbmf2"]
 [ext_resource type="Texture2D" uid="uid://c475wgmsqbexh" path="res://assets/images/tilemaps/level-1/plate.png" id="15_ps2vj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok6xr"]

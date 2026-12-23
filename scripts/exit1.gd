@@ -1,7 +1,5 @@
 extends Area2D
 
-signal next_level
-
-func _on_body_entered(body: Node2D) -> void:
-	global.level = 2
-	next_level.emit()
+func _on_body_entered(_body: Node2D) -> void:
+	global.level = 2 # sets the level manually as i want to use secret levels, e.g 2.1, which would be complicated otherwise
+	global.next_level.emit()
