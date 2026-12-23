@@ -470,13 +470,13 @@ scale = Vector2(1.0029877, 1.0005879)
 
 [node name="Sprite2D" type="Sprite2D" parent="falling_plate/AnimatableBody2D" unique_id=241099906]
 texture_filter = 1
-position = Vector2(910.2802, 488.88022)
+position = Vector2(910.28033, 365.78497)
 scale = Vector2(0.4799332, 0.7378116)
 texture = ExtResource("15_ps2vj")
 region_rect = Rect2(0, 0, 64, 64)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="falling_plate/AnimatableBody2D" unique_id=615494582]
-position = Vector2(908.42694, 493.98062)
+position = Vector2(910.27997, 370.88525)
 scale = Vector2(1, 0.99999946)
 shape = SubResource("RectangleShape2D_sbmf2")
 
@@ -485,11 +485,11 @@ libraries/ = SubResource("AnimationLibrary_1xax6")
 autoplay = &"fall down"
 
 [node name="level_boundary" type="Area2D" parent="." unique_id=1216001766]
+script = ExtResource("16_sbmf2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_boundary" unique_id=1957769093]
 position = Vector2(645, 361)
 shape = SubResource("RectangleShape2D_ps2vj")
-script = ExtResource("16_sbmf2")
 
 [connection signal="body_entered" from="steam_area" to="steam_area" method="_on_body_entered"]
 [connection signal="body_exited" from="steam_area" to="steam_area" method="_on_body_exited"]
