@@ -10,6 +10,7 @@ var current_level_root: Node = null
 func _ready() -> void:
 	current_level_root = get_node("levelroot")
 	setup_level(current_level_root)
+	$level_boundary.player_left.connect(_on_player_died)
 
 func load_level(level_num: int) -> void:
 	if current_level_root:
