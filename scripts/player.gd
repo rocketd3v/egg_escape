@@ -4,12 +4,14 @@ extends CharacterBody2D
 @onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+
 const SPEED = 240.0
 const JUMP_VELOCITY = -400.0
 var alive = true
 var can_move = true
 var hurt = false
 var wall_direction: float = 0.0
+var can_move_horizontally = true
 
 func _physics_process(delta: float) -> void:
 	if !alive: # makes the player unable to move when dead
@@ -36,16 +38,14 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_pressed("jump"):
 				wall_direction = get_wall_normal().x
 				wall_jump()
-				await get_tree().create_timer(2.0).timeout
 			else:
 				velocity.y = 100
 
 		var direction := Input.get_axis("left", "right")
-		if direction:
+		if direction and can_move_horizontally:
 			velocity.x = direction * SPEED
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
-
 		
 		if direction == 1:
 			animated_sprite_2d.flip_h = false
@@ -65,8 +65,11 @@ func player_hurt_anim() -> void:
 	hurt = false
 
 func wall_jump() -> void:
+	can_move_horizontally = false
+
 	velocity.y = JUMP_VELOCITY
-	print("wall jump")
-	print(wall_direction)
-	velocity.x = wall_direction * 1500
+	velocity.x = wall_direction * 700 # makes the player move in the opposite direction of the wall by 1500 pixels on the x axis
 	jump_sound.play()
+
+	await get_tree().create_timer(0.1).timeout
+	can_move_horizontally = true
