@@ -35,6 +35,7 @@ func _process(delta: float) -> void: # handle pickups here
 		if abs(direction) > 0:
 			var fork_x = direction * 50
 			position = Vector2(fork_x, 0)
+			animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
 		
 		visible = true
 		can_attack = true

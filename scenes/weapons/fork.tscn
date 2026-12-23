@@ -67,6 +67,7 @@ sprite_frames = SubResource("SpriteFrames_uq0al")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 1.0
+flip_h = true
 
 [node name="pickup_collider" type="CollisionShape2D" parent="." unique_id=346573386]
 position = Vector2(1, 0.5)
