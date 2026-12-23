@@ -25,13 +25,8 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a2flc"]
-radius = 14.013958
-height = 77.035095
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vrlo1"]
-radius = 3.0133266
-height = 39.256233
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(28.027916, 81.31482)
 
 [node name="rat" type="Area2D" unique_id=488637179]
 script = ExtResource("1_77a1s")
@@ -44,16 +39,10 @@ frame = 1
 frame_progress = 0.059545692
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=129515968]
-position = Vector2(7.0000005, -2.0000002)
-scale = Vector2(-2.6402247, -0.46731946)
-shape = SubResource("CapsuleShape2D_a2flc")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=611418046]
-texture_filter = 1
-position = Vector2(-46, 4)
-rotation = 0.9408989
-scale = Vector2(1.0069635, 1.0032463)
-shape = SubResource("CapsuleShape2D_vrlo1")
+position = Vector2(7.0000005, 5.364418e-07)
+rotation = 3.1415925
+scale = Vector2(2.6402247, 0.46731946)
+shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Timer" type="Timer" parent="." unique_id=1332446581]
 wait_time = 3.5

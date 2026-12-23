@@ -55,7 +55,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="fork" type="Node2D" unique_id=191737265]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5akah"]
+size = Vector2(40, 43)
+
+[node name="fork" type="Area2D" unique_id=1306503475]
 script = ExtResource("1_5akah")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=104445077]
@@ -63,5 +66,11 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uq0al")
 animation = &"idle"
 autoplay = "idle"
+frame_progress = 1.0
 
-[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[node name="pickup_collider" type="CollisionShape2D" parent="." unique_id=346573386]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_5akah")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

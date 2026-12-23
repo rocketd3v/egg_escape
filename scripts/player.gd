@@ -66,6 +66,7 @@ func die() -> void:
 	await get_tree().create_timer(1.5).timeout
 	position = Vector2(70, 594)
 	alive = true
+	global.health = 3
 	
 	
 	
