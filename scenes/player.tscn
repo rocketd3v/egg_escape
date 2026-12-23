@@ -8,8 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://bm6b28ykn7mjw" path="res://assets/sounds/jump.wav" id="7_fjrip"]
 [ext_resource type="AudioStream" uid="uid://w3r4a5wqn5p5" path="res://assets/sounds/egg_crack.mp3" id="8_smehm"]
 [ext_resource type="AudioStream" uid="uid://b7glcou3ob5rc" path="res://assets/sounds/player_hurt_sound.mp3" id="9_ur7pv"]
-[ext_resource type="Script" uid="uid://c1gx6q8lqfwwc" path="res://scripts/health_panel.gd" id="9_y4r1p"]
-[ext_resource type="FontFile" uid="uid://dtptwqm1fqnui" path="res://assets/fonts/HUD_font.ttf" id="10_d2wvv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4d7sh"]
 atlas = ExtResource("1_qlg0r")
@@ -262,22 +260,3 @@ initial_velocity_min = 40.0
 initial_velocity_max = 55.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
-
-[node name="health_panel" type="Panel" parent="." unique_id=479497221]
-self_modulate = Color(1, 1, 1, 0)
-offset_left = -74.0
-offset_top = -90.0
-offset_right = -34.0
-offset_bottom = -50.0
-script = ExtResource("9_y4r1p")
-
-[node name="health_label" type="Label" parent="health_panel" unique_id=465757424]
-layout_mode = 0
-offset_left = 62.0
-offset_top = -10.0
-offset_right = 170.0
-offset_bottom = 18.0
-scale = Vector2(2, 2)
-theme_override_fonts/font = ExtResource("10_d2wvv")
-theme_override_font_sizes/font_size = 24
-text = "3"
