@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgeepdll7k88j"]
 
-[ext_resource type="Texture2D" uid="uid://cqth02oocdwmq" path="res://assets/images/tilemaps/sewers_sheet.png" id="1_v4aae"]
+[ext_resource type="Texture2D" uid="uid://cm486tbob85fx" path="res://assets/images/tilemaps/level-1/brick.png" id="1_v4aae"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wth7u"]
 size = Vector2(64, 64)

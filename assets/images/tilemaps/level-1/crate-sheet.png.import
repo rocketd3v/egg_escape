@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqth02oocdwmq"
-path="res://.godot/imported/sewers_sheet.png-43c2002ca4f2989d6d775b131fccbf35.ctex"
+uid="uid://basltc826p5ix"
+path="res://.godot/imported/crate-sheet.png-e973ca3667153b2d46840b1f45b6cd05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tilemaps/sewers_sheet.png"
-dest_files=["res://.godot/imported/sewers_sheet.png-43c2002ca4f2989d6d775b131fccbf35.ctex"]
+source_file="res://assets/images/tilemaps/level-1/crate-sheet.png"
+dest_files=["res://.godot/imported/crate-sheet.png-e973ca3667153b2d46840b1f45b6cd05.ctex"]
 
 [params]
 

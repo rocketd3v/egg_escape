@@ -221,9 +221,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sugp2"]
-radius = 48.0
-height = 108.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wth7u"]
+size = Vector2(40.747765, 195.68536)
 
 [node name="player" type="CharacterBody2D" unique_id=967807374]
 scale = Vector2(0.5, 0.5)
@@ -236,8 +235,9 @@ animation = &"dying"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669995182]
-position = Vector2(-1, 5)
-shape = SubResource("CapsuleShape2D_sugp2")
+position = Vector2(1.000001, 4.999999)
+scale = Vector2(2.2087102, 0.5212449)
+shape = SubResource("RectangleShape2D_wth7u")
 
 [node name="jump_sound" type="AudioStreamPlayer2D" parent="." unique_id=1085332939]
 stream = ExtResource("7_fjrip")
@@ -251,7 +251,7 @@ stream = ExtResource("9_ur7pv")
 [node name="walking particles" type="CPUParticles2D" parent="." unique_id=2038626134]
 position = Vector2(-32, 40)
 emitting = false
-amount = 100
+amount = 50
 one_shot = true
 direction = Vector2(-1, 0)
 spread = 90.0

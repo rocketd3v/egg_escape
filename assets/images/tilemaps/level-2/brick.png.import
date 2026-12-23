@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coiqakifcq6ru"
-path="res://.godot/imported/floor-sheet.png-decd17c0e3fe42062a8f9eaf69c4f2dd.ctex"
+uid="uid://dtfibpcxq8e14"
+path="res://.godot/imported/brick.png-2c1a2ec5080b150f0d0d7f4caa3e74c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tilemaps/floor-sheet.png"
-dest_files=["res://.godot/imported/floor-sheet.png-decd17c0e3fe42062a8f9eaf69c4f2dd.ctex"]
+source_file="res://assets/images/tilemaps/level-2/brick.png"
+dest_files=["res://.godot/imported/brick.png-2c1a2ec5080b150f0d0d7f4caa3e74c9.ctex"]
 
 [params]
 
