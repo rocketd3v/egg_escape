@@ -21,8 +21,10 @@ func clear_node():
 func load_level() -> void:
 	global.loading_level = true
 	clear_node()
-
-	var level_path = "res://scenes/levels/level%s.tscn" % global.level
+	var level = global.level
+	await get_tree().create_timer(0.1).timeout
+	
+	var level_path = "res://scenes/levels/level%s.tscn" % level
 	var level_scene = load(level_path)
 	
 	if level_scene == null:

@@ -4,11 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cln5ravyusboh" path="res://scenes/player.tscn" id="2_4tcl0"]
 [ext_resource type="Texture2D" uid="uid://cm486tbob85fx" path="res://assets/images/tilemaps/level-1/brick.png" id="2_jprdt"]
 [ext_resource type="Texture2D" uid="uid://basltc826p5ix" path="res://assets/images/tilemaps/level-1/crate-sheet.png" id="3_ps2vj"]
-[ext_resource type="PackedScene" uid="uid://dftvo1igmccny" path="res://scenes/rat.tscn" id="4_bfxgj"]
+[ext_resource type="PackedScene" uid="uid://dftvo1igmccny" path="res://scenes/enemies/rat.tscn" id="4_bfxgj"]
 [ext_resource type="Texture2D" uid="uid://dkgwulhljm6cm" path="res://assets/images/tilemaps/level-1/crate.png" id="4_sbmf2"]
 [ext_resource type="Texture2D" uid="uid://bf0fyunq84e7j" path="res://assets/images/tilemaps/level-1/egg_crate.png" id="5_1xax6"]
-[ext_resource type="PackedScene" uid="uid://bg2lcyckv6whl" path="res://scenes/salt_shaker.tscn" id="5_dywbp"]
-[ext_resource type="Texture2D" uid="uid://dawtgokbkaduq" path="res://assets/images/collectables/pepper_shaker_sheet.png" id="6_1seuy"]
+[ext_resource type="PackedScene" uid="uid://bg2lcyckv6whl" path="res://scenes/collectables/salt_shaker.tscn" id="5_dywbp"]
 [ext_resource type="Texture2D" uid="uid://jjiymqfjjwkf" path="res://assets/images/tilemaps/level-1/meatball.png" id="6_g7tkf"]
 [ext_resource type="Script" uid="uid://badxqtpdieuhh" path="res://scripts/steam_area.gd" id="7_2r1tl"]
 [ext_resource type="Texture2D" uid="uid://btq8ungvbavd8" path="res://assets/images/tilemaps/level-1/oven.png" id="7_4fww7"]
@@ -16,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://c7qqwierwk13e" path="res://assets/images/tilemaps/level-1/vent.png" id="9_jrfo0"]
 [ext_resource type="Script" uid="uid://d2ae4kfavjod6" path="res://scripts/exit1.gd" id="14_sbmf2"]
 [ext_resource type="Texture2D" uid="uid://c475wgmsqbexh" path="res://assets/images/tilemaps/level-1/plate.png" id="15_ps2vj"]
+[ext_resource type="PackedScene" uid="uid://cicwsfarpossd" path="res://scenes/weapons/fork.tscn" id="17_1xax6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok6xr"]
 texture = ExtResource("2_jprdt")
@@ -212,68 +212,7 @@ sources/6 = SubResource("TileSetAtlasSource_gycjm")
 sources/7 = SubResource("TileSetAtlasSource_8i1lk")
 sources/8 = SubResource("TileSetAtlasSource_hgky1")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2r1tl"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8a7m2"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_plydf"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ntmo"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nkeig"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nfihu"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lgguw"]
-atlas = ExtResource("6_1seuy")
-region = Rect2(384, 0, 64, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jprdt"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2r1tl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8a7m2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_plydf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5ntmo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nkeig")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nfihu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lgguw")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 7.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1seuy"]
-
-[sub_resource type="Gradient" id="Gradient_m1xwm"]
-offsets = PackedFloat32Array(0, 0.42261904, 0.7589286, 0.9910714, 1)
-colors = PackedColorArray(0.41354012, 8.8440254e-07, 2.1658838e-07, 1, 0.39581332, 0.124739386, 0.03384482, 1, 0.6378055, 0.51179, 0.07457424, 1, 0.92460674, 0.9065072, 0.6945156, 1, 1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plydf"]
 size = Vector2(63, 221)
@@ -402,6 +341,10 @@ _data = {
 &"fall down": SubResource("Animation_v4aae")
 }
 
+[sub_resource type="Gradient" id="Gradient_m1xwm"]
+offsets = PackedFloat32Array(0, 0.42261904, 0.7589286, 0.9910714, 1)
+colors = PackedColorArray(0.41354012, 8.8440254e-07, 2.1658838e-07, 1, 0.39581332, 0.124739386, 0.03384482, 1, 0.6378055, 0.51179, 0.07457424, 1, 0.92460674, 0.9065072, 0.6945156, 1, 1, 1, 1, 1)
+
 [node name="level_root1" type="Node2D" unique_id=183189003]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1489741447]
@@ -410,7 +353,7 @@ offset_bottom = 720.0
 texture = ExtResource("1_dd0lh")
 stretch_mode = 1
 
-[node name="crate_layer" type="TileMapLayer" parent="." unique_id=214061788]
+[node name="kitchen_layer" type="TileMapLayer" parent="." unique_id=214061788]
 position = Vector2(1, 0)
 scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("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")
@@ -429,23 +372,20 @@ position = Vector2(120, 461)
 [node name="rat2" parent="enemies" unique_id=1980199934 instance=ExtResource("4_bfxgj")]
 position = Vector2(178, 688)
 
-[node name="salt_shakers" type="Node2D" parent="." unique_id=1432171020]
+[node name="collectables" type="Node2D" parent="." unique_id=1432171020]
 
-[node name="salt_shaker" parent="salt_shakers" unique_id=1039688561 instance=ExtResource("5_dywbp")]
+[node name="salt_shaker" parent="collectables" unique_id=1039688561 instance=ExtResource("5_dywbp")]
 position = Vector2(435, 673)
 
-[node name="salt_shaker2" parent="salt_shakers" unique_id=723382283 instance=ExtResource("5_dywbp")]
+[node name="salt_shaker2" parent="collectables" unique_id=723382283 instance=ExtResource("5_dywbp")]
 position = Vector2(1205, 672)
 
-[node name="salt_shaker3" parent="salt_shakers" unique_id=886707454 instance=ExtResource("5_dywbp")]
+[node name="salt_shaker3" parent="collectables" unique_id=886707454 instance=ExtResource("5_dywbp")]
 position = Vector2(127, 445)
 
-[node name="pepper_shaker" type="AnimatedSprite2D" parent="." unique_id=239496303]
-position = Vector2(835, 363)
-scale = Vector2(0.5781255, 0.640625)
-sprite_frames = SubResource("SpriteFrames_jprdt")
-autoplay = "default"
-frame_progress = 0.6409974
+[node name="fork" parent="collectables" unique_id=191737265 instance=ExtResource("17_1xax6")]
+position = Vector2(835.99994, 389)
+rotation = 1.4913762
 
 [node name="exit" type="Area2D" parent="." unique_id=1530905444]
 position = Vector2(1059, 170.00002)
@@ -454,39 +394,6 @@ script = ExtResource("14_sbmf2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1739877553]
 shape = SubResource("RectangleShape2D_1seuy")
-
-[node name="water_particles" type="CPUParticles2D" parent="." unique_id=1902158127]
-modulate = Color(0.27450982, 0.5176471, 0.8, 1)
-position = Vector2(816, 369)
-amount = 1
-lifetime = 0.85
-speed_scale = 0.5
-spread = 0.0
-scale_amount_min = 5.0
-scale_amount_max = 10.0
-
-[node name="steam_particles" type="CPUParticles2D" parent="." unique_id=110952835]
-position = Vector2(1057, 516)
-amount = 80
-lifetime = 2.0999999999999996
-emission_shape = 3
-emission_rect_extents = Vector2(30, 1)
-direction = Vector2(-1, 0)
-gravity = Vector2(0, -100)
-scale_amount_min = 5.0
-scale_amount_max = 7.0
-
-[node name="fire_particles" type="CPUParticles2D" parent="." unique_id=2018662176]
-position = Vector2(1060, 558)
-amount = 30
-speed_scale = 0.6
-emission_shape = 3
-emission_rect_extents = Vector2(20, 1)
-gravity = Vector2(0, -30)
-radial_accel_min = -10.0
-scale_amount_min = 4.0
-scale_amount_max = 4.0
-color_ramp = SubResource("Gradient_m1xwm")
 
 [node name="steam_area" type="Area2D" parent="." unique_id=737318794]
 position = Vector2(1004, 519)
@@ -517,6 +424,41 @@ disabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="falling_plate/AnimatableBody2D" unique_id=2071226536]
 libraries/ = SubResource("AnimationLibrary_1xax6")
 autoplay = &"fall down"
+
+[node name="particles" type="Node2D" parent="." unique_id=151095803]
+
+[node name="water_particles" type="CPUParticles2D" parent="particles" unique_id=1902158127]
+modulate = Color(0.27450982, 0.5176471, 0.8, 1)
+position = Vector2(816, 369)
+amount = 1
+lifetime = 0.85
+speed_scale = 0.5
+spread = 0.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+
+[node name="steam_particles" type="CPUParticles2D" parent="particles" unique_id=110952835]
+position = Vector2(1057, 516)
+amount = 80
+lifetime = 2.0999999999999996
+emission_shape = 3
+emission_rect_extents = Vector2(30, 1)
+direction = Vector2(-1, 0)
+gravity = Vector2(0, -100)
+scale_amount_min = 5.0
+scale_amount_max = 7.0
+
+[node name="fire_particles" type="CPUParticles2D" parent="particles" unique_id=2018662176]
+position = Vector2(1060, 558)
+amount = 30
+speed_scale = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(20, 1)
+gravity = Vector2(0, -30)
+radial_accel_min = -10.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_m1xwm")
 
 [connection signal="body_entered" from="exit" to="exit" method="_on_body_entered"]
 [connection signal="body_entered" from="steam_area" to="steam_area" method="_on_body_entered"]
