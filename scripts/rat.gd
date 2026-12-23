@@ -4,7 +4,7 @@ extends Area2D
 
 const speed = 200
 
-signal hurt_player(body)
+signal hurt_player()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,5 +22,4 @@ func _on_timer_timeout() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "player" and body.alive:
-		emit_signal("hurt_player", body)
-		print(body.name)
+		emit_signal("hurt_player")

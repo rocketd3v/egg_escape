@@ -388,12 +388,12 @@ position = Vector2(70, 594)
 scale = Vector2(0.48979282, 0.50460565)
 slide_on_ceiling = false
 
-[node name="rats" type="Node2D" parent="." unique_id=1757108605]
+[node name="enemies" type="Node2D" parent="." unique_id=1757108605]
 
-[node name="rat" parent="rats" unique_id=488637179 instance=ExtResource("4_bfxgj")]
-position = Vector2(121, 461)
+[node name="rat" parent="enemies" unique_id=488637179 instance=ExtResource("4_bfxgj")]
+position = Vector2(120, 461)
 
-[node name="rat2" parent="rats" unique_id=1980199934 instance=ExtResource("4_bfxgj")]
+[node name="rat2" parent="enemies" unique_id=1980199934 instance=ExtResource("4_bfxgj")]
 position = Vector2(178, 688)
 
 [node name="salt_shakers" type="Node2D" parent="." unique_id=1432171020]

@@ -4,16 +4,21 @@ extends CharacterBody2D
 @onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var walking_particles: CPUParticles2D = $"walking particles"
-
+@onready var enemies: Node2D = $"../enemies"
 
 const SPEED = 240.0
 const JUMP_VELOCITY = -400.0
-var alive = true
-var can_move = true
-var hurt = false
+var alive: bool = true
+var can_move: bool = true
+var hurt: bool = false
 var wall_direction: float = 0.0
-var can_move_horizontally = true
+var can_move_horizontally: bool = true
 var walking_particles_direction = null
+
+func _ready() -> void:
+	if enemies != null:
+		for enemy in enemies.get_children():
+				enemy.hurt_player.connect(player_hurt)
 
 func _physics_process(delta: float) -> void:
 	if !alive: # makes the player unable to move when dead
@@ -61,12 +66,17 @@ func die() -> void:
 	animated_sprite_2d.animation = "dying"
 	alive = false
 	
-func player_hurt_anim() -> void:
-	hurt = true
-	animated_sprite_2d.play("hit")
-	hurt_sound.play()
-	await animated_sprite_2d.animation_finished
-	hurt = false
+func player_hurt() -> void:
+	global.health -= 1
+	
+	if global.health > 0:
+		hurt = true
+		animated_sprite_2d.play("hit")
+		hurt_sound.play()
+		await animated_sprite_2d.animation_finished
+		hurt = false
+	else:
+		die()
 
 func wall_jump() -> void:
 	can_move_horizontally = false
