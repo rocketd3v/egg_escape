@@ -506,13 +506,13 @@ scale = Vector2(1.0029877, 1.0005879)
 
 [node name="Sprite2D" type="Sprite2D" parent="falling_plate/AnimatableBody2D" unique_id=241099906]
 texture_filter = 1
-position = Vector2(910.28, 717.87463)
+position = Vector2(910.28033, 365.78497)
 scale = Vector2(0.4799332, 0.7378116)
 texture = ExtResource("15_ps2vj")
 region_rect = Rect2(0, 0, 64, 64)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="falling_plate/AnimatableBody2D" unique_id=615494582]
-position = Vector2(904.9798, 722.97534)
+position = Vector2(910.27997, 370.88525)
 scale = Vector2(1, 0.99999946)
 shape = SubResource("RectangleShape2D_sbmf2")
 disabled = true
