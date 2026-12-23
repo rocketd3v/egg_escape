@@ -4,7 +4,6 @@ extends CharacterBody2D
 @onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var walking_particles: CPUParticles2D = $"walking particles"
-@onready var enemies: Node2D = $"../enemies"
 
 const SPEED = 240.0
 const JUMP_VELOCITY = -400.0
@@ -14,6 +13,7 @@ var hurt: bool = false
 var wall_direction: float = 0.0
 var can_move_horizontally: bool = true
 var walking_particles_direction = null
+var enemies = null
 
 func _ready() -> void:
 	global.hurt_player.connect(player_hurt)
@@ -68,8 +68,6 @@ func die() -> void:
 	alive = true
 	global.health = 3
 	global.score -= 3
-	
-	
 	
 func player_hurt() -> void:
 	global.health -= 1

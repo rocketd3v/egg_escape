@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var main: Node2D = $"."
 @onready var boundary: Area2D = $level_boundary
+
 var player = null
 
 func _ready() -> void:
@@ -14,7 +15,7 @@ func clear_node():
 	var children = main.get_children()
 	if children:
 		for child in children:
-			if child.name != "level_boundary":
+			if child.name != "level_boundary" and child.name != "player":
 				child.queue_free()
 
 # check the current level, and make a path for it
@@ -34,7 +35,8 @@ func load_level() -> void:
 	var current_level_root = level_scene.instantiate()
 	add_child.call_deferred(current_level_root) # doesn't call the function instantly, godot errors said use this.
 	
-	player = current_level_root.find_child("player", true, false)
+	player = get_node("player")
+	player.enemies = current_level_root.get_node("enemies")
 	player.global_position = Vector2(70, 594)
 	
 	print(player)
