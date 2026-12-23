@@ -46,17 +46,17 @@ func _physics_process(delta: float) -> void:
 			else:
 				velocity.y = 100
 				
-		var direction := Input.get_axis("left", "right")
-		if direction and can_move_horizontally:
-			velocity.x = direction * SPEED
-			walking_particles_direction = direction
+		global.player_direction = Input.get_axis("left", "right")
+		if global.player_direction and can_move_horizontally:
+			velocity.x = global.player_direction * SPEED
+			walking_particles_direction = global.player_direction
 			walk_particles()
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 		
-		if direction == 1:
+		if global.player_direction == 1:
 			animated_sprite_2d.flip_h = false
-		elif direction == -1:
+		elif global.player_direction == -1:
 			animated_sprite_2d.flip_h = true
 
 func die() -> void:

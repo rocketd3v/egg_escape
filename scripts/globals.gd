@@ -5,7 +5,9 @@ var score = 0
 var health = 3
 var level = 1
 var loading_level = false
-var weapons = []
+var weapons = ["none"]
+var current_weapon = "none"
+var player_direction = 1
 
 # signals
 signal hurt_player
