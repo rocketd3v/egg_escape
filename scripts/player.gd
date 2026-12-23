@@ -67,6 +67,7 @@ func die() -> void:
 	position = Vector2(70, 594)
 	alive = true
 	global.health = 3
+	global.score -= 3
 	
 	
 	
