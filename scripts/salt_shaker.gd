@@ -9,7 +9,7 @@ func _on_body_entered(body: Node2D) -> void:
 		animated_sprite_2d.animation = "collected"
 		call_deferred("disable_collisions")
 		global.score += 1
-		print("score increased ", global.score)
+		print("score increased. new score: ", global.score)
 
 func disable_collisions() -> void: # later on this could cause an error which disables collisions for other sprites, fix by adding a leading underscore
 	collision_shape_2d.disabled = true

@@ -3,4 +3,6 @@ extends Area2D
 signal player_left(body)
 
 func _on_body_exited(body: Node2D) -> void:
-	player_left.emit(body)
+	if body.name == "player":
+		print("Exited: ", body.name, " at ", body.global_position)
+		player_left.emit(body)

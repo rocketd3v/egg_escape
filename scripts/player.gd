@@ -65,6 +65,11 @@ func die() -> void:
 	death_sound.play()
 	animated_sprite_2d.animation = "dying"
 	alive = false
+	await get_tree().create_timer(1.5).timeout
+	position = Vector2(70, 594)
+	alive = true
+	
+	
 	
 func player_hurt() -> void:
 	global.health -= 1

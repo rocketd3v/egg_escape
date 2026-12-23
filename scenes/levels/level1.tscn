@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://do1jcytjxrsxo" path="res://assets/images/tilemaps/level-1/sink.png" id="8_gvm5i"]
 [ext_resource type="Texture2D" uid="uid://c7qqwierwk13e" path="res://assets/images/tilemaps/level-1/vent.png" id="9_jrfo0"]
 [ext_resource type="Texture2D" uid="uid://c475wgmsqbexh" path="res://assets/images/tilemaps/level-1/plate.png" id="15_ps2vj"]
-[ext_resource type="Script" uid="uid://dcaqmbyvsqbi" path="res://scripts/level_boundary.gd" id="16_sbmf2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok6xr"]
 texture = ExtResource("2_jprdt")
@@ -402,9 +401,6 @@ _data = {
 &"fall down": SubResource("Animation_v4aae")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ps2vj"]
-size = Vector2(1309, 776)
-
 [node name="level_root1" type="Node2D" unique_id=183189003]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1489741447]
@@ -420,7 +416,7 @@ tile_map_data = PackedByteArray("AAAAAAsAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAA
 tile_set = SubResource("TileSet_8a7m2")
 
 [node name="player" parent="." unique_id=967807374 instance=ExtResource("2_4tcl0")]
-position = Vector2(70, 594)
+position = Vector2(63, 674.00006)
 scale = Vector2(0.48979282, 0.50460565)
 slide_on_ceiling = false
 
@@ -521,14 +517,5 @@ disabled = true
 libraries/ = SubResource("AnimationLibrary_1xax6")
 autoplay = &"fall down"
 
-[node name="level_boundary" type="Area2D" parent="." unique_id=1216001766]
-script = ExtResource("16_sbmf2")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="level_boundary" unique_id=1957769093]
-position = Vector2(645, 361)
-shape = SubResource("RectangleShape2D_ps2vj")
-debug_color = Color(0.82552576, 0.3703063, 0.3944329, 0.123)
-
 [connection signal="body_entered" from="steam_area" to="steam_area" method="_on_body_entered"]
 [connection signal="body_exited" from="steam_area" to="steam_area" method="_on_body_exited"]
-[connection signal="body_exited" from="level_boundary" to="level_boundary/CollisionShape2D" method="_on_level_boundary_body_exited"]
