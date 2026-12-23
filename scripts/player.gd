@@ -16,9 +16,7 @@ var can_move_horizontally: bool = true
 var walking_particles_direction = null
 
 func _ready() -> void:
-	if enemies != null:
-		for enemy in enemies.get_children():
-				enemy.hurt_player.connect(player_hurt)
+	global.hurt_player.connect(player_hurt)
 
 func _physics_process(delta: float) -> void:
 	if !alive: # makes the player unable to move when dead

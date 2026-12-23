@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://btq8ungvbavd8" path="res://assets/images/tilemaps/level-1/oven.png" id="7_4fww7"]
 [ext_resource type="Texture2D" uid="uid://do1jcytjxrsxo" path="res://assets/images/tilemaps/level-1/sink.png" id="8_gvm5i"]
 [ext_resource type="Texture2D" uid="uid://c7qqwierwk13e" path="res://assets/images/tilemaps/level-1/vent.png" id="9_jrfo0"]
+[ext_resource type="Script" uid="uid://87kggo0a1tjy" path="res://scripts/exit1.gd" id="14_sbmf2"]
 [ext_resource type="Texture2D" uid="uid://c475wgmsqbexh" path="res://assets/images/tilemaps/level-1/plate.png" id="15_ps2vj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok6xr"]
@@ -449,7 +450,7 @@ frame_progress = 0.6409974
 [node name="exit" type="Area2D" parent="." unique_id=1530905444]
 position = Vector2(1059, 170.00002)
 scale = Vector2(9.557138, 13.02293)
-metadata/_edit_group_ = true
+script = ExtResource("14_sbmf2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1739877553]
 shape = SubResource("RectangleShape2D_1seuy")
@@ -517,5 +518,6 @@ disabled = true
 libraries/ = SubResource("AnimationLibrary_1xax6")
 autoplay = &"fall down"
 
+[connection signal="body_entered" from="exit" to="exit" method="_on_body_entered"]
 [connection signal="body_entered" from="steam_area" to="steam_area" method="_on_body_entered"]
 [connection signal="body_exited" from="steam_area" to="steam_area" method="_on_body_exited"]
