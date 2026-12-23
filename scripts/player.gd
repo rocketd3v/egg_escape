@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var death_sound: AudioStreamPlayer2D = $death_sound
 @onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var walking_particles: CPUParticles2D = $"walking particles"
 
 
 const SPEED = 240.0
@@ -40,10 +41,11 @@ func _physics_process(delta: float) -> void:
 				wall_jump()
 			else:
 				velocity.y = 100
-
+				
 		var direction := Input.get_axis("left", "right")
 		if direction and can_move_horizontally:
 			velocity.x = direction * SPEED
+			walk_particles()
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 		
@@ -73,3 +75,11 @@ func wall_jump() -> void:
 
 	await get_tree().create_timer(0.1).timeout
 	can_move_horizontally = true
+	
+func walk_particles() -> void:
+	if is_on_floor():
+		walking_particles.emitting = true
+	else:
+		walking_particles.emitting = false
+		
+	

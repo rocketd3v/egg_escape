@@ -247,3 +247,16 @@ stream = ExtResource("8_smehm")
 
 [node name="hurt_sound" type="AudioStreamPlayer2D" parent="." unique_id=473255540]
 stream = ExtResource("9_ur7pv")
+
+[node name="walking particles" type="CPUParticles2D" parent="." unique_id=2038626134]
+position = Vector2(-32, 40)
+emitting = false
+amount = 100
+one_shot = true
+direction = Vector2(-1, 0)
+spread = 90.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 55.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
