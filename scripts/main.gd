@@ -20,6 +20,7 @@ func clear_node():
 
 # check the current level, and make a path for it
 func load_level() -> void:
+	print("load_level called")
 	global.loading_level = true
 	clear_node()
 	var level = global.level

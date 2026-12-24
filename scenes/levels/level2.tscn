@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://cklipbddof530" path="res://assets/images/tilemaps/level-2/sewers_sheet.png" id="2_ok6xr"]
 [ext_resource type="PackedScene" uid="uid://dftvo1igmccny" path="res://scenes/enemies/rat.tscn" id="4_b0vvs"]
 [ext_resource type="PackedScene" uid="uid://bg2lcyckv6whl" path="res://scenes/collectables/salt_shaker.tscn" id="5_oyk6k"]
-[ext_resource type="PackedScene" uid="uid://bgeepdll7k88j" path="res://scenes/levels/moving_platform.tscn" id="7_dj4wq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1knuk"]
 texture = ExtResource("2_ok6xr")
@@ -45,19 +44,13 @@ tile_set = SubResource("TileSet_plydf")
 [node name="rat" parent="enemies" unique_id=488637179 instance=ExtResource("4_b0vvs")]
 position = Vector2(482, 688)
 
-[node name="salt_shakers" type="Node2D" parent="." unique_id=1432171020]
+[node name="collectables" type="Node2D" parent="." unique_id=1432171020]
 
-[node name="salt_shaker" parent="salt_shakers" unique_id=1039688561 instance=ExtResource("5_oyk6k")]
+[node name="salt_shaker" parent="collectables" unique_id=1039688561 instance=ExtResource("5_oyk6k")]
 position = Vector2(1180, 671)
 
-[node name="salt_shaker2" parent="salt_shakers" unique_id=723382283 instance=ExtResource("5_oyk6k")]
-position = Vector2(613, 388)
-
-[node name="salt_shaker3" parent="salt_shakers" unique_id=886707454 instance=ExtResource("5_oyk6k")]
+[node name="salt_shaker2" parent="collectables" unique_id=886707454 instance=ExtResource("5_oyk6k")]
 position = Vector2(103, 225)
-
-[node name="salt_shaker4" parent="salt_shakers" unique_id=1685435075 instance=ExtResource("5_oyk6k")]
-position = Vector2(1225, 129)
 
 [node name="exit" type="Area2D" parent="." unique_id=1530905444]
 position = Vector2(1175, 178)
@@ -67,8 +60,5 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1739877553]
 shape = SubResource("RectangleShape2D_1seuy")
 
-[node name="moving_platform" parent="." unique_id=706382850 instance=ExtResource("7_dj4wq")]
-position = Vector2(616, 450)
-
-[node name="moving_platform2" parent="." unique_id=1561440432 instance=ExtResource("7_dj4wq")]
-position = Vector2(615, 265)
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1520353699]
+color = Color(0, 0, 0, 0.77800006)
