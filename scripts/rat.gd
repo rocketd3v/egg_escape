@@ -1,6 +1,8 @@
 extends Area2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @export var direction: int = 1
+@onready var hurt_particles: CPUParticles2D = $hurt_particles
+@onready var death_particles: CPUParticles2D = $death_particles
 
 const speed = 200
 var health = 5
@@ -24,9 +26,12 @@ func _on_body_entered(body: Node2D) -> void:
 func take_damage() -> void:
 	print("rat took damage")
 	health  -= 1
+	hurt_particles.emitting = true
 	
 	if health < 1:
 		alive = false
 		global.score += 3
 		print("rat killed, +3 score: ", global.score)
+		death_particles.emitting = true
+		await await get_tree().create_timer(1).timeout
 		queue_free()

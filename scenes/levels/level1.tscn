@@ -32,7 +32,7 @@ texture_region_size = Vector2i(64, 64)
 texture = ExtResource("4_sbmf2")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -15.5230255, 15.833496)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b0vvs"]
 texture = ExtResource("5_1xax6")
@@ -385,6 +385,7 @@ rotation = 1.4913762
 [node name="exit" type="Area2D" parent="." unique_id=1530905444]
 position = Vector2(1059, 170.00002)
 scale = Vector2(9.557138, 13.02293)
+collision_mask = 2
 script = ExtResource("14_sbmf2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1739877553]

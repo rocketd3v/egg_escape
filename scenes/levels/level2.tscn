@@ -25,7 +25,7 @@ sources/1 = SubResource("TileSetAtlasSource_1knuk")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1seuy"]
 
-[node name="levelroot" type="Node2D" unique_id=183189003]
+[node name="level_root" type="Node2D" unique_id=183189003]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1489741447]
 offset_top = -1.0

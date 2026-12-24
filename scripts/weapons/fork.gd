@@ -14,7 +14,6 @@ func pick_up():
 	can_pick = false
 	print("picked up fork")
 	reparent(player)
-	enemies = $"../../level_root/enemies"
 	position = Vector2(0, 0)
 	global_rotation = 0 # i have no idea why but even though the old rotation says 0 when this line is enabled, it changes to 1.48898482322693, when you pick it up
 	global.weapons.append("fork")
@@ -25,6 +24,7 @@ func pick_up():
 	can_attack = true
 	
 func slash() -> void:
+	enemies = $"../../level_root/enemies"
 	can_attack = false
 	attacking = true
 	animated_sprite_2d.play("attack")
@@ -45,8 +45,8 @@ func _process(_delta: float) -> void: # handle pickups here
 	if enabled:
 		direction = global.player_direction
 		if abs(direction) > 0:
-			var fork_x = direction * 50
-			position = Vector2(fork_x, 0)
+			var fork_x = direction * 100
+			position = Vector2(fork_x, -60)
 			animated_sprite_2d.flip_h = direction < 0
 			
 		visible = true
