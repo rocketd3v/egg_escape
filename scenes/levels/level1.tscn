@@ -344,7 +344,7 @@ _data = {
 offsets = PackedFloat32Array(0, 0.42261904, 0.7589286, 0.9910714, 1)
 colors = PackedColorArray(0.41354012, 8.8440254e-07, 2.1658838e-07, 1, 0.39581332, 0.124739386, 0.03384482, 1, 0.6378055, 0.51179, 0.07457424, 1, 0.92460674, 0.9065072, 0.6945156, 1, 1, 1, 1, 1)
 
-[node name="level_root1" type="Node2D" unique_id=183189003]
+[node name="level_root" type="Node2D" unique_id=183189003]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1489741447]
 offset_right = 1280.0
