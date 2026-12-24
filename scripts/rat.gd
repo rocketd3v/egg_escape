@@ -23,9 +23,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "player" and body.alive:
 		global.hurt_player.emit()
 
-func take_damage() -> void:
-	print("rat took damage")
-	health  -= 1
+func take_damage(damage: int) -> void:
+	print("rat took damage: ", damage)
+	health -= damage
 	hurt_particles.emitting = true
 	
 	if health < 1:

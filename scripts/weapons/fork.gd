@@ -30,7 +30,7 @@ func slash() -> void:
 	animated_sprite_2d.play("attack")
 	for enemy in enemies.get_children():
 		if get_overlapping_areas().has(enemy):
-			enemy.take_damage()
+			enemy.take_damage(5)
 		
 	await animated_sprite_2d.animation_finished
 	animated_sprite_2d.play("idle")
