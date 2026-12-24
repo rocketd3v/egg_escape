@@ -4,7 +4,7 @@ extends Area2D
 var picked_up = false
 var can_pick = false # can be picked up
 var player = null # tracks who the player is, only needs to be done once
-var can_attack = false 
+var can_attack = true 
 var enabled = false # is true when the weapon in the player's hand is "fork"
 var direction = 1
 var attacking = false
@@ -21,16 +21,21 @@ func pick_up():
 	global.current_weapon = "fork"
 	picked_up = true
 	print("weapons: ", global.weapons)
+	await get_tree().create_timer(0.35).timeout
+	can_attack = true
 	
 func slash() -> void:
+	can_attack = false
 	attacking = true
 	animated_sprite_2d.play("attack")
-	for area in get_overlapping_areas():
-		if area.is_in_group("enemies"):
-			area.take_damage()
+	for enemy in enemies.get_children():
+		if get_overlapping_areas().has(enemy):
+			enemy.take_damage()
+		
 	await animated_sprite_2d.animation_finished
 	animated_sprite_2d.play("idle")
 	attacking = false
+	can_attack = true
 	
 func _process(_delta: float) -> void: # handle pickups here
 	if picked_up:
@@ -45,12 +50,9 @@ func _process(_delta: float) -> void: # handle pickups here
 			animated_sprite_2d.flip_h = direction < 0
 			
 		visible = true
-		can_attack = true
+		
 		if Input.is_action_just_pressed("attack") and can_attack:
-			can_attack = false
 			slash()
-			await get_tree().create_timer(0.5).timeout
-			can_attack = true
 	if global.current_weapon != "fork":
 		enabled = false
 	else:
