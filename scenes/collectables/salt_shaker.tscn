@@ -92,6 +92,7 @@ animations = [{
 size = Vector2(54, 57)
 
 [node name="salt_shaker" type="Area2D" unique_id=1039688561]
+collision_mask = 2
 script = ExtResource("1_iihch")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1235395781]

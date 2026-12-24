@@ -15,7 +15,6 @@ func pick_up():
 	print("picked up fork")
 	reparent(player)
 	enemies = $"../../level_root/enemies"
-	print("old rotation: ", rotation)
 	position = Vector2(0, 0)
 	global_rotation = 0 # i have no idea why but even though the old rotation says 0 when this line is enabled, it changes to 1.48898482322693, when you pick it up
 	global.weapons.append("fork")

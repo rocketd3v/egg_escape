@@ -11,6 +11,7 @@ size = Vector2(1309, 776)
 script = ExtResource("1_0wfyh")
 
 [node name="level_boundary" type="Area2D" parent="." unique_id=1050775107]
+collision_mask = 2
 script = ExtResource("2_0wfyh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_boundary" unique_id=1561270808]

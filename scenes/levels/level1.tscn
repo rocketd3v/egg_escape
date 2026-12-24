@@ -202,6 +202,7 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_8a7m2"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 2
 sources/1 = SubResource("TileSetAtlasSource_ok6xr")
 sources/2 = SubResource("TileSetAtlasSource_dj4wq")
 sources/3 = SubResource("TileSetAtlasSource_k0mew")
@@ -391,6 +392,7 @@ shape = SubResource("RectangleShape2D_1seuy")
 
 [node name="steam_area" type="Area2D" parent="." unique_id=737318794]
 position = Vector2(1004, 519)
+collision_mask = 2
 script = ExtResource("7_2r1tl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="steam_area" unique_id=950051948]

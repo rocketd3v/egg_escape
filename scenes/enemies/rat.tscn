@@ -29,6 +29,8 @@ animations = [{
 size = Vector2(28.027916, 81.31482)
 
 [node name="rat" type="Area2D" unique_id=488637179]
+collision_layer = 8
+collision_mask = 2
 script = ExtResource("1_77a1s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=658784388]

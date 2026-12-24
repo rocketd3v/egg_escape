@@ -227,6 +227,8 @@ size = Vector2(40.747765, 195.68536)
 [node name="player" type="CharacterBody2D" unique_id=967807374]
 top_level = true
 scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 15
 script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=943072481]
