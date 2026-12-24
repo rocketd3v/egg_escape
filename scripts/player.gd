@@ -14,6 +14,7 @@ var wall_direction: float = 0.0
 var can_move_horizontally: bool = true
 var walking_particles_direction = null
 var enemies = null
+var weapon_switching = false
 
 func _ready() -> void:
 	global.hurt_player.connect(player_hurt)
@@ -35,7 +36,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if can_move:
-		# Handle jump.
+		if Input.is_action_pressed("switch weapon") and !weapon_switching:
+			switch_weapon()
 		if Input.is_action_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 			jump_sound.play()
@@ -97,3 +99,16 @@ func walk_particles() -> void:
 		walking_particles.emitting = true
 	else:
 		walking_particles.emitting = false
+
+func switch_weapon() -> void:
+	var weapon_amount =  global.weapons.size()
+	weapon_switching = true
+	var weapon_num = global.weapons[global.current_weapon]
+	if weapon_num == weapon_amount - 1:
+		weapon_num = 0
+	else:
+		weapon_num += 1
+	global.current_weapon = global.weapons.keys()[weapon_num]
+	await get_tree().create_timer(0.3).timeout
+	weapon_switching = false
+	

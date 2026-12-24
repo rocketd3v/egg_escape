@@ -16,7 +16,7 @@ func pick_up():
 	reparent(player)
 	position = Vector2(0, 0)
 	global_rotation = 0 # i have no idea why but even though the old rotation says 0 when this line is enabled, it changes to 1.48898482322693, when you pick it up
-	global.weapons.append("fork")
+	global.weapons["fork"] = 1
 	global.current_weapon = "fork"
 	picked_up = true
 	print("weapons: ", global.weapons)
@@ -30,7 +30,7 @@ func slash() -> void:
 	animated_sprite_2d.play("attack")
 	for enemy in enemies.get_children():
 		if get_overlapping_areas().has(enemy):
-			enemy.take_damage(5)
+			enemy.take_damage(1)
 		
 	await animated_sprite_2d.animation_finished
 	animated_sprite_2d.play("idle")
