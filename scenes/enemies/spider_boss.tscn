@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://br10a7jjq6hqn"]
+
+[ext_resource type="Script" uid="uid://bp2lc7nht8xxi" path="res://scripts/spider_boss.gd" id="1_t0vjp"]
+[ext_resource type="Texture2D" uid="uid://btji743c818hw" path="res://assets/images/enemies/spider.png" id="1_uj0g0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t0vjp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uj0g0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sugp2"]
+radius = 90.41218
+
+[sub_resource type="Gradient" id="Gradient_s2f5i"]
+offsets = PackedFloat32Array(0, 0.25, 0.6994048)
+colors = PackedColorArray(0.31078678, 3.6699697e-07, 1.4439226e-07, 1, 0.7457984, 0.16007765, 0.16007765, 1, 0.8602495, 0.099077486, 0.19152161, 1)
+
+[sub_resource type="Gradient" id="Gradient_b0vvs"]
+offsets = PackedFloat32Array(0, 0.6976744)
+colors = PackedColorArray(0.8890923, 0.5420044, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7xx6c"]
+gradient = SubResource("Gradient_b0vvs")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="spider_boss" type="Area2D" unique_id=752358027]
+script = ExtResource("1_t0vjp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=197581154]
+sprite_frames = SubResource("SpriteFrames_t0vjp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=325930877]
+position = Vector2(-2, -4)
+rotation = 3.1415925
+scale = Vector2(-1.3999506, 1.2422143)
+shape = SubResource("CircleShape2D_sugp2")
+
+[node name="Timer" type="Timer" parent="." unique_id=835094537]
+wait_time = 3.5
+autostart = true
+
+[node name="hurt_particles" type="CPUParticles2D" parent="." unique_id=2073336016]
+position = Vector2(-17, -1)
+emitting = false
+amount = 20
+lifetime = 0.54
+one_shot = true
+direction = Vector2(-1, 0)
+spread = 78.33
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_s2f5i")
+
+[node name="death_particles" type="CPUParticles2D" parent="." unique_id=591150468]
+position = Vector2(8, 15)
+emitting = false
+amount = 14
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(35, 4)
+spread = 180.0
+gravity = Vector2(0, -98)
+scale_amount_min = 4.0
+scale_amount_max = 10.0
+color = Color(1, 0, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1313664953]
+scale = Vector2(5, 5)
+energy = 3.67
+texture = SubResource("GradientTexture2D_7xx6c")
+texture_scale = 1.55

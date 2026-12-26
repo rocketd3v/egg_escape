@@ -1,4 +1,4 @@
-Time elapsed: ~9h
+Time elapsed: ~23.1h
 
 ![required screenshot](assets/images/screenshot.png)
 

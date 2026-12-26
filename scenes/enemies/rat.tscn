@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dftvo1igmccny"]
 
-[ext_resource type="Texture2D" uid="uid://5wsrmbfhi3ua" path="res://assets/images/rat/rat-walk-sheet.png" id="1_1l88y"]
+[ext_resource type="Texture2D" uid="uid://5wsrmbfhi3ua" path="res://assets/images/enemies/rat-walk-sheet.png" id="1_1l88y"]
 [ext_resource type="Script" uid="uid://cno6xmmt1lnhn" path="res://scripts/rat.gd" id="1_77a1s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_77a1s"]

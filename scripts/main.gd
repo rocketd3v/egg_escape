@@ -3,8 +3,6 @@ extends Node2D
 @onready var main: Node2D = $"."
 @onready var boundary: Area2D = $level_boundary
 
-var player = null
-
 func _ready() -> void:
 	load_level()
 	boundary.player_left.connect(kill_player)
@@ -36,16 +34,14 @@ func load_level() -> void:
 	var current_level_root = level_scene.instantiate()
 	add_child.call_deferred(current_level_root) # doesn't call the function instantly, godot errors said use this.
 	
-	player = get_node("player")
-	player.enemies = current_level_root.get_node("enemies")
-	player.global_position = Vector2(70, 594)
+	global.player = get_node("player")
+	global.player.enemies = current_level_root.get_node("enemies")
+	global.player.global_position = Vector2(70, 594)
 	
-	print(player)
 	await get_tree().create_timer(0.2).timeout
 	global.loading_level = false
 	
 func kill_player(_body: Node2D) -> void:
 	if global.loading_level == false:
-		print("killed player")
-		player.die()
+		global.player.die()
 		global.score -= 3

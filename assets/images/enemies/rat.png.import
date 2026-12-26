@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc0d3ef1xg5vo"
-path="res://.godot/imported/rat.png-a295c1e0a21658f002e5ddce6e878fac.ctex"
+path="res://.godot/imported/rat.png-65404b2e7d34d8980bac4b819bbd432b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/rat/rat.png"
-dest_files=["res://.godot/imported/rat.png-a295c1e0a21658f002e5ddce6e878fac.ctex"]
+source_file="res://assets/images/enemies/rat.png"
+dest_files=["res://.godot/imported/rat.png-65404b2e7d34d8980bac4b819bbd432b.ctex"]
 
 [params]
 
