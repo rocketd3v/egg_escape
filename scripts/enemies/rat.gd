@@ -31,6 +31,8 @@ func take_damage(damage: int) -> void:
 	if health < 1:
 		alive = false
 		global.score += 1
+		if global.health < 10:
+			global.health += 1
 		print("rat killed, +1 score: ", global.score)
 		death_particles.emitting = true
 		await get_tree().create_timer(1).timeout

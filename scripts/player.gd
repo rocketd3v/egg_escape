@@ -15,6 +15,9 @@ var can_move_horizontally: bool = true
 var walking_particles_direction = null
 var enemies = null
 var weapon_switching = false
+var dash_velocity = null
+var last_direction = 1
+var dashing = false
 
 func _ready() -> void:
 	global.hurt_player.connect(player_hurt)
@@ -38,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if can_move:
 		if Input.is_action_pressed("switch weapon") and !weapon_switching:
 			switch_weapon()
-		if Input.is_action_pressed("jump") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 			jump_sound.play()
 		if is_on_wall():
@@ -49,12 +52,27 @@ func _physics_process(delta: float) -> void:
 				velocity.y = 100
 				
 		global.player_direction = Input.get_axis("left", "right")
-		if global.player_direction and can_move_horizontally:
-			velocity.x = global.player_direction * SPEED
-			walking_particles_direction = global.player_direction
-			walk_particles()
+		if global.player_direction:
+			last_direction = global.player_direction
+			
+		if Input.is_action_pressed("dash") and !dashing:
+			dashing = true
+			dash_velocity = 600
+			await get_tree().create_timer(0.3).timeout
+			dashing = false
+		else:
+			dash_velocity = 0
+			
+		if can_move_horizontally:
+			if global.player_direction:
+				velocity.x = global.player_direction * (SPEED + dash_velocity)
+				walking_particles_direction = global.player_direction
+				walk_particles()
+			else:
+				velocity.x = dash_velocity * last_direction
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
+			
 		
 		if global.player_direction == 1:
 			animated_sprite_2d.flip_h = false

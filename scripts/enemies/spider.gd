@@ -25,6 +25,8 @@ func take_damage(damage) -> void:
 	
 	if 1 > health:
 		alive = false
+		global.score += 3
+		global.health += 1
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
