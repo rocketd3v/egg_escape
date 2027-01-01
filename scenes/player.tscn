@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://w3r4a5wqn5p5" path="res://assets/sounds/egg_crack.mp3" id="8_smehm"]
 [ext_resource type="AudioStream" uid="uid://b7glcou3ob5rc" path="res://assets/sounds/player_hurt_sound.mp3" id="9_ur7pv"]
 [ext_resource type="PackedScene" uid="uid://cicwsfarpossd" path="res://scenes/weapons/fork.tscn" id="9_y4r1p"]
+[ext_resource type="PackedScene" uid="uid://ds2mh1o68no4h" path="res://scenes/weapons/spray.tscn" id="10_y4r1p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4d7sh"]
 atlas = ExtResource("1_qlg0r")
@@ -266,4 +267,7 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 
 [node name="fork" parent="." unique_id=1306503475 instance=ExtResource("9_y4r1p")]
-position = Vector2(100, -6)
+position = Vector2(100, 0)
+
+[node name="Spray" parent="." unique_id=832405119 instance=ExtResource("10_y4r1p")]
+position = Vector2(64, 20)

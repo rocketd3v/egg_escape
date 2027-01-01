@@ -1,18 +1,32 @@
 [gd_scene format=3 uid="uid://ds2mh1o68no4h"]
 
+[ext_resource type="Script" uid="uid://b8n4db3fgia4g" path="res://scripts/spray.gd" id="1_8vt4w"]
 [ext_resource type="Texture2D" uid="uid://3xc7swetiynm" path="res://assets/images/weapons/gas_spray.png" id="1_enkw8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enkw8"]
-size = Vector2(157.5, 47)
+size = Vector2(157.5, 77.5)
 
 [node name="Spray" type="Area2D" unique_id=832405119]
 collision_layer = 4
 collision_mask = 8
+script = ExtResource("1_8vt4w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=95858423]
 texture_filter = 1
 texture = ExtResource("1_enkw8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=507214966]
-position = Vector2(62.25, -23)
+position = Vector2(62.25, -7.75)
 shape = SubResource("RectangleShape2D_enkw8")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1873462991]
+position = Vector2(18, -8)
+emitting = false
+lifetime = 0.6
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 40)
+gravity = Vector2(680.14, 0)
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+color = Color(0.14509805, 0.23529412, 0.58431375, 1)

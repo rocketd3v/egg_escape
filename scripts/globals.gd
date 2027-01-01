@@ -6,6 +6,7 @@ var health = 10
 var level = 0
 var loading_level = false
 var player = null
+var enemies = null
 var weapons = {
 	"none": 0,
 	"spray": 1,

@@ -33,5 +33,5 @@ func take_damage(damage: int) -> void:
 		global.score += 1
 		print("rat killed, +1 score: ", global.score)
 		death_particles.emitting = true
-		await await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(1).timeout
 		queue_free()

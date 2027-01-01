@@ -35,7 +35,7 @@ func load_level() -> void:
 	add_child.call_deferred(current_level_root) # doesn't call the function instantly, godot errors said use this.
 	
 	global.player = get_node("player")
-	global.player.enemies = current_level_root.get_node("enemies")
+	global.enemies = current_level_root.get_node("enemies")
 	global.player.global_position = Vector2(70, 594)
 	
 	await get_tree().create_timer(0.2).timeout
@@ -44,4 +44,3 @@ func load_level() -> void:
 func kill_player(_body: Node2D) -> void:
 	if global.loading_level == false:
 		global.player.die()
-		global.score -= 3
