@@ -61,7 +61,7 @@ size = Vector2(28, 31.5)
 [node name="fork" type="Area2D" unique_id=1306503475]
 scale = Vector2(4, 4)
 collision_layer = 4
-collision_mask = 10
+collision_mask = 8
 script = ExtResource("1_5akah")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=104445077]

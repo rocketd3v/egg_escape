@@ -19,13 +19,12 @@ func goto_player() -> void:
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
-	
 func take_damage(damage) -> void:
 	health -= damage
+	print("spider took ", damage, " damage")
 	
 	if 1 > health:
 		alive = false
-		
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:

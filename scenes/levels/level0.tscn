@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://by11pseogd1f8" path="res://scenes/enemies/spider.tscn" id="9_a76di"]
 [ext_resource type="Texture2D" uid="uid://c7qqwierwk13e" path="res://assets/images/tilemaps/level-1/vent.png" id="9_mtrs4"]
 [ext_resource type="Script" uid="uid://doxvjo7spgb3v" path="res://scenes/levels/exit0.gd" id="9_oem7y"]
+[ext_resource type="PackedScene" uid="uid://dftvo1igmccny" path="res://scenes/enemies/rat.tscn" id="10_d3ub6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok6xr"]
 texture = ExtResource("2_3asx1")
@@ -226,6 +227,9 @@ tile_set = SubResource("TileSet_8a7m2")
 
 [node name="Spider" parent="enemies" unique_id=150012356 instance=ExtResource("9_a76di")]
 position = Vector2(597, 639)
+
+[node name="rat" parent="enemies" unique_id=488637179 instance=ExtResource("10_d3ub6")]
+position = Vector2(390, 686)
 
 [node name="collectables" type="Node2D" parent="." unique_id=1432171020]
 

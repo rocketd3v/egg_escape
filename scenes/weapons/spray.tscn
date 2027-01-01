@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ds2mh1o68no4h"]
+
+[ext_resource type="Texture2D" uid="uid://3xc7swetiynm" path="res://assets/images/weapons/gas_spray.png" id="1_enkw8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enkw8"]
+size = Vector2(157.5, 47)
+
+[node name="Spray" type="Area2D" unique_id=832405119]
+collision_layer = 4
+collision_mask = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=95858423]
+texture_filter = 1
+texture = ExtResource("1_enkw8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=507214966]
+position = Vector2(62.25, -23)
+shape = SubResource("RectangleShape2D_enkw8")

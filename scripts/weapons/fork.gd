@@ -8,14 +8,23 @@ var direction = 1
 var attacking = false
 var enemies = null
 
-func slash() -> void:
+func _ready() -> void:
+	global.next_level.connect(get_enemies)
+	print("Fork ready")
+	
+	
+func get_enemies() -> void:
 	enemies = $"../../level_root/enemies"
+	print(enemies)
+	
+func slash() -> void:
 	can_attack = false
 	attacking = true
 	animated_sprite_2d.play("attack")
-	for enemy in enemies.get_children():
-		if get_overlapping_areas().has(enemy):
-			enemy.take_damage(1)
+	if enemies:
+		for enemy in enemies.get_children():
+			if get_overlapping_areas().has(enemy):
+				enemy.take_damage(1)
 		
 	await animated_sprite_2d.animation_finished
 	animated_sprite_2d.play("idle")

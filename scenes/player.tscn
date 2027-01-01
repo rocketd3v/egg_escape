@@ -266,3 +266,4 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 
 [node name="fork" parent="." unique_id=1306503475 instance=ExtResource("9_y4r1p")]
+position = Vector2(100, -6)
