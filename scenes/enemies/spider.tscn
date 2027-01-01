@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://by11pseogd1f8"]
+
+[ext_resource type="Script" uid="uid://cy74vmdnd724c" path="res://scripts/enemies/spider.gd" id="1_opxrm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5giyv"]
+size = Vector2(40, 40)
+
+[node name="Spider" type="Area2D" unique_id=150012356]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_opxrm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295963776]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_5giyv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=147380976]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.36862746, 0, 0, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

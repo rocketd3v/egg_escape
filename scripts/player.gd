@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var walking_particles: CPUParticles2D = $"walking particles"
 
-const SPEED = 240.0
+const SPEED = 250.0
 const JUMP_VELOCITY = -400.0
 var alive: bool = true
 var can_move: bool = true
@@ -68,11 +68,11 @@ func die() -> void:
 	await get_tree().create_timer(1.5).timeout
 	position = Vector2(70, 594)
 	alive = true
-	global.health = 3
+	global.health = 10
 	global.score -= 3
 	
-func player_hurt() -> void:
-	global.health -= 1
+func player_hurt(damage) -> void:
+	global.health -= damage
 	
 	if global.health > 0:
 		hurt = true

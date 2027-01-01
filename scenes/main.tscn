@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clo26pyfpe1tw"]
 
 [ext_resource type="Script" uid="uid://cubcpclqb8yct" path="res://scripts/main.gd" id="1_0wfyh"]
-[ext_resource type="Script" uid="uid://dcaqmbyvsqbi" path="res://scripts/level_boundary.gd" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://dcaqmbyvsqbi" path="res://scripts/level/level_boundary.gd" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cln5ravyusboh" path="res://scenes/player.tscn" id="3_sugp2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]

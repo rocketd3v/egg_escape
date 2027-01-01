@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dkj61t7dup2bf" path="res://assets/images/collectables/salt_shaker_sheet_collected.png" id="1_0mb7m"]
 [ext_resource type="Texture2D" uid="uid://dx3lg7nk83gmk" path="res://assets/images/collectables/salt_shaker_sheet.png" id="1_2bswf"]
-[ext_resource type="Script" uid="uid://cgrl0dqw8er1p" path="res://scripts/salt_shaker.gd" id="1_iihch"]
+[ext_resource type="Script" uid="uid://cgrl0dqw8er1p" path="res://scripts/level/salt_shaker.gd" id="1_iihch"]
 [ext_resource type="AudioStream" uid="uid://cuthn4asgn3bd" path="res://assets/sounds/shaker_collected.mp3" id="4_rsqow"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uaw7o"]

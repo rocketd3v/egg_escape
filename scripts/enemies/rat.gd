@@ -21,7 +21,7 @@ func _on_timer_timeout() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "player" and body.alive:
-		global.hurt_player.emit()
+		global.hurt_player.emit(1)
 
 func take_damage(damage: int) -> void:
 	print("rat took damage: ", damage)
@@ -30,8 +30,8 @@ func take_damage(damage: int) -> void:
 	
 	if health < 1:
 		alive = false
-		global.score += 3
-		print("rat killed, +3 score: ", global.score)
+		global.score += 1
+		print("rat killed, +1 score: ", global.score)
 		death_particles.emitting = true
 		await await get_tree().create_timer(1).timeout
 		queue_free()

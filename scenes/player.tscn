@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://bm6b28ykn7mjw" path="res://assets/sounds/jump.wav" id="7_fjrip"]
 [ext_resource type="AudioStream" uid="uid://w3r4a5wqn5p5" path="res://assets/sounds/egg_crack.mp3" id="8_smehm"]
 [ext_resource type="AudioStream" uid="uid://b7glcou3ob5rc" path="res://assets/sounds/player_hurt_sound.mp3" id="9_ur7pv"]
+[ext_resource type="PackedScene" uid="uid://cicwsfarpossd" path="res://scenes/weapons/fork.tscn" id="9_y4r1p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4d7sh"]
 atlas = ExtResource("1_qlg0r")
@@ -263,3 +264,5 @@ initial_velocity_min = 40.0
 initial_velocity_max = 55.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
+
+[node name="fork" parent="." unique_id=1306503475 instance=ExtResource("9_y4r1p")]
