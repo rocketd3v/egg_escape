@@ -55,21 +55,22 @@ func _physics_process(delta: float) -> void:
 		if global.player_direction:
 			last_direction = global.player_direction
 			
-		if Input.is_action_pressed("dash") and !dashing:
+		if Input.is_action_just_pressed("dash") and !dashing:
 			dashing = true
 			dash_velocity = 600
 			await get_tree().create_timer(0.3).timeout
 			dashing = false
-		else:
 			dash_velocity = 0
 			
 		if can_move_horizontally:
-			if global.player_direction:
-				velocity.x = global.player_direction * (SPEED + dash_velocity)
+			if dashing:
+				velocity.x = 600 * last_direction
+			elif global.player_direction:
+				velocity.x = global.player_direction * SPEED
 				walking_particles_direction = global.player_direction
 				walk_particles()
 			else:
-				velocity.x = dash_velocity * last_direction
+				velocity.x = move_toward(velocity.x, 0, SPEED)
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 			
