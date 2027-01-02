@@ -18,6 +18,7 @@ var weapon_switching = false
 var dash_velocity = null
 var last_direction = 1
 var dashing = false
+var damageable = true
 
 func _ready() -> void:
 	global.hurt_player.connect(player_hurt)
@@ -36,10 +37,12 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if Input.is_action_just_pressed("dash") and !dashing:
+		damageable = false
 		dashing = true
 		dash_velocity = 600
 		await get_tree().create_timer(0.3).timeout
 		dashing = false
+		damageable = true
 		dash_velocity = 0
 	move_and_slide()
 
@@ -89,16 +92,17 @@ func die() -> void:
 	global.score -= 3
 	
 func player_hurt(damage) -> void:
-	global.health -= damage
-	
-	if global.health > 0:
-		hurt = true
-		animated_sprite_2d.play("hit")
-		hurt_sound.play()
-		await animated_sprite_2d.animation_finished
-		hurt = false
-	else:
-		die()
+	if damageable:
+		global.health -= damage
+		
+		if global.health > 0:
+			hurt = true
+			animated_sprite_2d.play("hit")
+			hurt_sound.play()
+			await animated_sprite_2d.animation_finished
+			hurt = false
+		else:
+			die()
 
 func wall_jump() -> void:
 	can_move_horizontally = false
