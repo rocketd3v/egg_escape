@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ds2mh1o68no4h"]
 
-[ext_resource type="Script" uid="uid://b8n4db3fgia4g" path="res://scripts/spray.gd" id="1_8vt4w"]
+[ext_resource type="Script" uid="uid://b8n4db3fgia4g" path="res://scripts/weapons/spray.gd" id="1_8vt4w"]
 [ext_resource type="Texture2D" uid="uid://3xc7swetiynm" path="res://assets/images/weapons/gas_spray.png" id="1_enkw8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enkw8"]

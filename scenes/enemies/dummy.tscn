@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://clfubk4ew5a47"]
+
+[ext_resource type="Script" uid="uid://bxw4b7vx18o7l" path="res://scripts/dummy.gd" id="1_5p3ry"]
+[ext_resource type="Texture2D" uid="uid://bohyuhei55vm6" path="res://assets/images/enemies/dummy.png" id="2_3afmq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1iwr"]
+size = Vector2(69, 122)
+
+[node name="Dummy" type="Area2D" unique_id=996535368]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_5p3ry")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1662500721]
+texture_filter = 1
+texture = ExtResource("2_3afmq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1549041174]
+position = Vector2(1.5, 6)
+shape = SubResource("RectangleShape2D_e1iwr")

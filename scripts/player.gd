@@ -35,7 +35,12 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
+	if Input.is_action_just_pressed("dash") and !dashing:
+		dashing = true
+		dash_velocity = 600
+		await get_tree().create_timer(0.3).timeout
+		dashing = false
+		dash_velocity = 0
 	move_and_slide()
 
 	if can_move:
@@ -54,13 +59,6 @@ func _physics_process(delta: float) -> void:
 		global.player_direction = Input.get_axis("left", "right")
 		if global.player_direction:
 			last_direction = global.player_direction
-			
-		if Input.is_action_just_pressed("dash") and !dashing:
-			dashing = true
-			dash_velocity = 600
-			await get_tree().create_timer(0.3).timeout
-			dashing = false
-			dash_velocity = 0
 			
 		if can_move_horizontally:
 			if dashing:
